@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTA Auto Atelier — Київ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, expensive, night-time. IDEA: a private car atelier after hours, one lit bay in the dark.
+   PICTURE: full-bleed hero car with red glow; photo tiles for each service. COLOUR: near-black, graphite, one signal red.
+   TYPE: Unbounded for titles, Manrope for text. LAYOUT: full-bleed bands, site + CRM board on #crm. */
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#131316;--card:#18181c;--line:#2a2a30;--ink:#f2efea;--mute:#a19d97;--red:#e0283a;--red2:#ff4d5e;--head:"Unbounded",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 15px var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red2);transform:translateY(-1px)}
+.btn.line{background:transparent;border:1px solid #4a4a52}.btn.line:hover{border-color:var(--ink);background:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.eyebrow{color:var(--red2);font-weight:700;font-size:14px}
+.sec{padding:clamp(56px,8vw,110px) 0}
+.sec h2{font-size:clamp(28px,4vw,46px)}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:#e0283a;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 12px}
+.demo a{color:#fff}
+.hdr{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.logo{font:600 20px var(--head);letter-spacing:.16em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.logo small{font:500 11px var(--body);letter-spacing:.08em;color:var(--mute)}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.tools{display:flex;gap:10px;align-items:center}
+.lng{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lng button{background:none;border:0;color:var(--mute);font:700 12px var(--body);padding:7px 11px;border-radius:999px;cursor:pointer;min-height:32px}
+.lng button[aria-pressed=true]{background:var(--ink);color:#000}
+.crmlink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;font-weight:700;font-size:14px}
+.crmlink b{background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.hdr .btn{min-height:40px;padding:0 18px}
+@media(max-width:520px){.logo small{display:none}.crmlink{padding:0 10px}}
+@media(max-width:980px){.nav{display:none}.hdr .btn{display:none}.tools{margin-left:auto}}
+</style>
+<div class="demo"><span data-uk="Демо-проєкт: вигаданий автосервіс для портфоліо" data-en="Demo project: a fictional car workshop made for a portfolio">Демо-проєкт: вигаданий автосервіс для портфоліо</span> · <a href="https://claude.ai/artifact/DkrXQCpa8zH82LeHQLeups" target="_blank" rel="noopener" data-uk="зроблено Luco" data-en="made by Luco">зроблено Luco</a></div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="NOCTA, home"><i></i>NOCTA<small>AUTO ATELIER</small></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services" data-uk="Послуги" data-en="Services">Послуги</a>
+    <a href="#studio" data-uk="Студія" data-en="Studio">Студія</a>
+    <a href="#prices" data-uk="Ціни" data-en="Prices">Ціни</a>
+    <a href="#book" data-uk="Запис" data-en="Booking">Запис</a>
+  </nav>
+  <div class="tools">
+    <div class="lng" role="group" aria-label="Language"><button type="button" id="l-uk" aria-pressed="true">UA</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+    <a class="crmlink" href="#crm">CRM <b id="newCount">0</b></a>
+    <a class="btn" href="#book" data-uk="Записатися" data-en="Book a visit">Записатися</a>
+  </div>
+</div></header>
+
+<main id="site">
+
+<style>
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:zoom 18s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(11,11,13,.92) 88%,var(--bg))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(36px,6.4vw,80px);max-width:14ch}
+.hero .lead{color:#cfcac3}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:44px}
+.facts div{background:rgba(19,19,22,.92);padding:18px 20px}
+.facts b{display:block;font:600 22px var(--head)}
+.facts span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hero{min-height:0;padding-top:58vw}.hero img{height:78vw;bottom:auto;object-position:50% 40%}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,0) 25%,var(--bg) 62vw)}.facts{margin-top:30px}}
+</style>
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="" fetchpriority="high">
+  <div class="wrap">
+    <p class="eyebrow" data-uk="Київ · Печерськ" data-en="Kyiv · Pechersk">Київ · Печерськ</p>
+    <h1 data-uk="Сервіс преміум-авто, який не помітно" data-en="Premium car service you barely notice">Сервіс преміум-авто, який не помітно</h1>
+    <p class="lead" data-uk="Обслуговування, ремонт і детейлінг для Porsche, Mercedes-AMG, BMW M, Audi RS та інших. Ви записуєтесь онлайн, ми забираємо авто й повертаємо його з фото- та відеозвітом." data-en="Maintenance, repair and detailing for Porsche, Mercedes-AMG, BMW M, Audi RS and more. You book online, we pick the car up and return it with a photo and video report.">Обслуговування, ремонт і детейлінг для Porsche, Mercedes-AMG, BMW M, Audi RS та інших. Ви записуєтесь онлайн, ми забираємо авто й повертаємо його з фото- та відеозвітом.</p>
+    <div class="cta"><a class="btn" href="#book" data-uk="Записатися онлайн" data-en="Book online">Записатися онлайн</a><a class="btn line" href="#services" data-uk="Послуги та ціни" data-en="Services and prices">Послуги та ціни</a></div>
+    <div class="facts">
+      <div><b>6</b><span data-uk="боксів з підйомниками" data-en="bays with lifts">боксів з підйомниками</span></div>
+      <div><b>08–22</b><span data-uk="щодня, без вихідних" data-en="every day">щодня, без вихідних</span></div>
+      <div><b>24/7</b><span data-uk="евакуатор і трансфер" data-en="tow truck and transfer">евакуатор і трансфер</span></div>
+      <div><b>12 міс.</b><span data-uk="гарантія на роботи" data-en="warranty on work">гарантія на роботи</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.tile{position:relative;border-radius:20px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;background:var(--card);isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88))}
+.tile:hover img{transform:scale(1.05)}
+.tile .in{padding:22px}
+.tile h3{font-size:19px}
+.tile p{color:#d3cfc9;font-size:14px;margin-top:8px}
+.tile .pr{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.tile.plain{background:linear-gradient(160deg,#2a0b10,#120709 60%);border:1px solid #3b1219}
+.tile.plain::after{display:none}
+.tile.plain .ico{position:absolute;top:22px;left:22px;width:46px;height:46px;border-radius:50%;border:1px solid var(--red);display:grid;place-items:center}
+@media(max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}.tile{min-height:360px}}
+</style>
+<section class="sec" id="services"><div class="wrap">
+  <p class="eyebrow" data-uk="Послуги" data-en="Services">Послуги</p>
+  <h2 data-uk="Усе, що потрібно авто, в одному місці" data-en="Everything your car needs, under one roof">Усе, що потрібно авто, в одному місці</h2>
+  <p class="lead" data-uk="Працюємо з оригінальними запчастинами та дилерським діагностичним обладнанням. Кожен етап погоджуємо з вами в месенджері." data-en="We use original parts and dealer-level diagnostic equipment. Every step is agreed with you in a messenger.">Працюємо з оригінальними запчастинами та дилерським діагностичним обладнанням. Кожен етап погоджуємо з вами в месенджері.</p>
+  <div class="svc-grid">
+    <article class="tile"><img src="img/mechanic.jpg" alt="Механік працює з двигуном" loading="lazy"><div class="in"><h3 data-uk="ТО та двигун" data-en="Service and engine">ТО та двигун</h3><p data-uk="Регламентне ТО, діагностика, ремонт двигуна й електроніки." data-en="Scheduled service, diagnostics, engine and electronics repair.">Регламентне ТО, діагностика, ремонт двигуна й електроніки.</p><span class="pr" data-uk="від 3 500 ₴" data-en="from ₴3,500">від 3 500 ₴</span></div></article>
+    <article class="tile"><img src="img/brakes.jpg" alt="Гальмівний диск і супорт" loading="lazy"><div class="in"><h3 data-uk="Гальма та ходова" data-en="Brakes and chassis">Гальма та ходова</h3><p data-uk="Карбон-керамічні та спортивні гальма, підвіска, розвал-сходження." data-en="Carbon-ceramic and sport brakes, suspension, wheel alignment.">Карбон-керамічні та спортивні гальма, підвіска, розвал-сходження.</p><span class="pr" data-uk="від 2 800 ₴" data-en="from ₴2,800">від 2 800 ₴</span></div></article>
+    <article class="tile"><img src="img/detailing.jpg" alt="Полірування кузова" loading="lazy"><div class="in"><h3 data-uk="Детейлінг і кераміка" data-en="Detailing and ceramic">Детейлінг і кераміка</h3><p data-uk="Полірування, керамічне покриття, плівка PPF, хімчистка салону." data-en="Polishing, ceramic coating, PPF film, interior cleaning.">Полірування, керамічне покриття, плівка PPF, хімчистка салону.</p><span class="pr" data-uk="від 6 900 ₴" data-en="from ₴6,900">від 6 900 ₴</span></div></article>
+    <article class="tile plain"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="2"><path d="M3 13l2-6h14l2 6v5h-3m-12 0H3v-5m0 0h18M7 18a2 2 0 104 0 2 2 0 00-4 0zm6 0a2 2 0 104 0 2 2 0 00-4 0"/></svg></span><div class="in"><h3 data-uk="Консьєрж-сервіс" data-en="Concierge service">Консьєрж-сервіс</h3><p data-uk="Заберемо авто з дому чи офісу, дамо підмінне, повернемо чистим." data-en="We collect the car from home or office, give you a courtesy car and return it clean.">Заберемо авто з дому чи офісу, дамо підмінне, повернемо чистим.</p><span class="pr" data-uk="від 900 ₴" data-en="from ₴900">від 900 ₴</span></div></article>
+  </div>
+</div></section>
+
+<style>
+.studio{background:var(--bg2)}
+.studio .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.studio .ph{border-radius:22px;overflow:hidden;aspect-ratio:16/10}
+.studio .ph img{width:100%;height:100%;object-fit:cover}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+@media(max-width:860px){.studio .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec studio" id="studio"><div class="wrap grid">
+  <div class="ph"><img src="img/lounge.jpg" alt="Лаунж для клієнтів зі склом у бокс" loading="lazy"></div>
+  <div>
+    <p class="eyebrow" data-uk="Студія" data-en="Studio">Студія</p>
+    <h2 data-uk="Чекайте з кавою, а не в черзі" data-en="Wait with a coffee, not in a queue">Чекайте з кавою, а не в черзі</h2>
+    <ul class="ticks">
+      <li data-uk="Лаунж зі склом у бокс: видно, що відбувається з вашим авто" data-en="Lounge with a glass wall to the bay: you see what happens to your car">Лаунж зі склом у бокс: видно, що відбувається з вашим авто</li>
+      <li data-uk="Фото- та відеозвіт по кожному етапу в Telegram" data-en="Photo and video report of every step in Telegram">Фото- та відеозвіт по кожному етапу в Telegram</li>
+      <li data-uk="Кошторис до початку робіт, без доплат «по факту»" data-en="Estimate before work starts, no surprise extras">Кошторис до початку робіт, без доплат «по факту»</li>
+      <li data-uk="Окремий менеджер, який веде ваше авто від запису до видачі" data-en="One manager who handles your car from booking to handover">Окремий менеджер, який веде ваше авто від запису до видачі</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.ptable{margin-top:36px;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prow b{font-weight:600}.prow span{color:var(--mute);font-size:14px;display:block}
+.prow em{font-style:normal;font-family:var(--head);font-size:18px;white-space:nowrap}
+</style>
+<section class="sec" id="prices"><div class="wrap">
+  <p class="eyebrow" data-uk="Ціни" data-en="Prices">Ціни</p>
+  <h2 data-uk="Орієнтовні ціни" data-en="Guide prices">Орієнтовні ціни</h2>
+  <p class="lead" data-uk="Точну вартість назвемо після діагностики. Ціни демонстраційні." data-en="We confirm the exact price after diagnostics. Prices are for demonstration.">Точну вартість назвемо після діагностики. Ціни демонстраційні.</p>
+  <div class="ptable" id="ptable"></div>
+</div></section>
+
+<style>
+.book{background:var(--bg2)}
+.book .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.form input,.form select,.form textarea{width:100%;min-height:48px;background:#0f0f12;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 16px var(--body);padding:11px 14px}
+.form textarea{min-height:90px;resize:vertical}
+.form input::placeholder,.form textarea::placeholder{color:#6d6a66}
+.form .btn{justify-self:start}
+.ok{display:none;border:1px solid #2f6b47;background:#0f2419;color:#b9f0cf;border-radius:14px;padding:14px 16px;font-weight:600}
+.ok.show{display:block}
+.err{color:var(--red2);font-size:14px;font-weight:600;min-height:20px}
+.contacts{display:grid;gap:14px;margin-top:28px}
+.contacts div{border-top:1px solid var(--line);padding-top:14px}
+.contacts span{display:block;color:var(--mute);font-size:13px}
+@media(max-width:860px){.book .grid{grid-template-columns:1fr}.form .two{grid-template-columns:1fr}}
+</style>
+<section class="sec book" id="book"><div class="wrap grid">
+  <div>
+    <p class="eyebrow" data-uk="Запис" data-en="Booking">Запис</p>
+    <h2 data-uk="Запишіться за хвилину" data-en="Book in a minute">Запишіться за хвилину</h2>
+    <p class="lead" data-uk="Заявка одразу потрапляє в CRM сервісу, менеджер підтверджує час у Telegram або дзвінком. Спробуйте: після відправки відкрийте CRM вгорі сторінки." data-en="Your request goes straight into the workshop's CRM, and a manager confirms the time in Telegram or by phone. Try it: after sending, open the CRM at the top of the page.">Заявка одразу потрапляє в CRM сервісу, менеджер підтверджує час у Telegram або дзвінком. Спробуйте: після відправки відкрийте CRM вгорі сторінки.</p>
+    <div class="contacts">
+      <div><span data-uk="Адреса (демо)" data-en="Address (demo)">Адреса (демо)</span><b data-uk="Київ, Печерський район" data-en="Kyiv, Pechersk district">Київ, Печерський район</b></div>
+      <div><span data-uk="Телефон (демо)" data-en="Phone (demo)">Телефон (демо)</span><b>+380 00 000 00 00</b></div>
+      <div><span data-uk="Графік" data-en="Hours">Графік</span><b data-uk="Щодня 08:00–22:00" data-en="Daily 08:00–22:00">Щодня 08:00–22:00</b></div>
+    </div>
+  </div>
+  <form class="form" id="bform" novalidate>
+    <div class="two">
+      <label><span data-uk="Ім'я" data-en="Name">Ім'я</span><input name="name" autocomplete="name" maxlength="60" required></label>
+      <label><span data-uk="Телефон" data-en="Phone">Телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="+380" maxlength="20" required></label>
+    </div>
+    <div class="two">
+      <label><span data-uk="Авто" data-en="Car">Авто</span><input name="car" placeholder="Porsche Cayenne 2021" maxlength="60" required></label>
+      <label><span data-uk="Послуга" data-en="Service">Послуга</span><select name="service" id="svcSel"></select></label>
+    </div>
+    <div class="two">
+      <label><span data-uk="Дата" data-en="Date">Дата</span><input name="date" type="date" required></label>
+      <label><span data-uk="Час" data-en="Time">Час</span><select name="time" id="timeSel"></select></label>
+    </div>
+    <label><span data-uk="Коментар" data-en="Comment">Коментар</span><textarea name="note" maxlength="500" data-ph-uk="Що турбує, побажання щодо трансферу" data-ph-en="What is wrong, transfer wishes"></textarea></label>
+    <div class="err" id="ferr" role="alert"></div>
+    <button class="btn" type="submit" data-uk="Надіслати заявку" data-en="Send request">Надіслати заявку</button>
+    <div class="ok" id="fok" role="status"></div>
+  </form>
+</div></section>
+
+<style>
+.foot{padding:36px 0 48px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 NOCTA Auto Atelier · <span data-uk="вигаданий бренд, демо від Luco" data-en="fictional brand, demo by Luco">вигаданий бренд, демо від Luco</span></span>
+  <span data-uk="Фото: Unsplash (Graham Pengelly та ін.) і AI-генерація" data-en="Photos: Unsplash (Graham Pengelly and others) and AI generation">Фото: Unsplash (Graham Pengelly та ін.) і AI-генерація</span>
+</div></footer>
+</main>
+
+<style>
+#crm{min-height:calc(100vh - 110px);padding:28px 0 60px}
+.crm-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.crm-top h1{font-size:clamp(24px,3vw,34px)}
+.crm-top .note{color:var(--mute);font-size:13px;margin-top:6px}
+.crm-actions{display:flex;flex-wrap:wrap;gap:10px}
+.crm-actions input{min-height:42px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:0 16px;font:500 15px var(--body);width:220px}
+.crm-actions .btn{min-height:42px;padding:0 16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi span{color:var(--mute);font-size:13px}.kpi b{display:block;font:600 26px var(--head);margin-top:4px;white-space:nowrap}
+.board{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.col{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:300px;scroll-snap-align:start;transition:border-color .2s}
+.col.over{border-color:var(--red)}
+.col h3{font:700 14px var(--body);display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px}
+.col h3 i{font-style:normal;color:var(--mute);font-weight:500}
+.col h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px}
+.col h3 span{display:flex;align-items:center;margin-right:auto}
+.cards{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:grab;text-align:left;color:inherit;font:inherit;width:100%}
+.card:hover{border-color:#44444c}.card.dragging{opacity:.45}
+.card b{display:block;font-size:15px}.card .car{color:var(--mute);font-size:13px}
+.card .meta{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:#cfcac3}
+.card .tag{background:#26262c;border-radius:999px;padding:2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--mute);font-size:13px;text-align:center;padding:24px 8px;border:1px dashed var(--line);border-radius:12px}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);padding:24px;overflow-y:auto;display:grid;gap:14px;align-content:start}
+.drawer h2{font-size:22px}
+.drawer .row{display:grid;gap:4px}.drawer .row span{color:var(--mute);font-size:13px}
+.drawer select,.drawer input,.drawer textarea{min-height:44px;background:#0f0f12;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:500 15px var(--body);padding:10px 12px;width:100%}
+.drawer .acts{display:flex;flex-wrap:wrap;gap:10px}
+.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.log{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.crm-actions input{width:100%}.crm-actions{width:100%}}
+</style>
+<main id="crm" hidden><div class="wrap">
+  <div class="crm-top">
+    <div><h1 data-uk="CRM · Заявки" data-en="CRM · Requests">CRM · Заявки</h1><p class="note" data-uk="Демо: дані зберігаються лише у вашому браузері. Перетягуйте картки між колонками або відкрийте картку." data-en="Demo: data is stored only in your browser. Drag cards between columns or open a card.">Демо: дані зберігаються лише у вашому браузері. Перетягуйте картки між колонками або відкрийте картку.</p></div>
+    <div class="crm-actions"><input id="q" type="search" data-ph-uk="Пошук: ім'я, авто, телефон" data-ph-en="Search: name, car, phone" aria-label="Search"><a class="btn line" href="#top" data-uk="← На сайт" data-en="← Back to site">← На сайт</a><button class="btn line" type="button" id="reset" data-uk="Скинути демо" data-en="Reset demo">Скинути демо</button></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="board" id="board"></div>
+</div></main>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle"><button class="x" type="button" data-close aria-label="Close">×</button><div id="dBody"></div></div></div>
+
+<script>
+{
+const T={uk:{svc:["ТО та діагностика","Двигун і електроніка","Гальма та ходова","Детейлінг і кераміка","Плівка PPF","Консьєрж і трансфер"],
+ cols:["Нові","Підтверджені","В роботі","Готово"],kpi:["Нових заявок","В роботі","Готово цього тижня","Сума в роботі"],
+ prices:[["ТО з оригінальними матеріалами","масла, фільтри, комп'ютерна діагностика","від 3 500 ₴"],["Комп'ютерна діагностика","дилерське обладнання, звіт з фото","1 200 ₴"],["Заміна гальмівних дисків і колодок","вісь, без вартості запчастин","від 2 800 ₴"],["Розвал-сходження 3D","з підготовкою до треку","1 600 ₴"],["Полірування + кераміка","2 шари, 3 роки захисту","від 6 900 ₴"],["Плівка PPF на передню частину","капот, бампер, фари, дзеркала","від 38 000 ₴"],["Трансфер авто","в межах Києва, в обидва боки","900 ₴"]],
+ err:"Заповніть ім'я, телефон, авто й дату.",ok:"Дякуємо! Заявку створено. Відкрийте CRM вгорі, вона вже в колонці «Нові».",
+ d:{phone:"Телефон",car:"Авто",svc:"Послуга",when:"Дата і час",note:"Коментар",status:"Статус",master:"Майстер",price:"Сума, ₴",save:"Зберегти",del:"Видалити",tg:"Написати в Telegram",hist:"Історія",created:"Створено з сайту",moved:"Статус →",none:"Не призначено",empty:"Немає заявок"},
+ masters:["Не призначено","Олег (двигун)","Андрій (ходова)","Марта (детейлінг)"]},
+ en:{svc:["Service and diagnostics","Engine and electronics","Brakes and chassis","Detailing and ceramic","PPF film","Concierge and transfer"],
+ cols:["New","Confirmed","In progress","Done"],kpi:["New requests","In progress","Done this week","Value in progress"],
+ prices:[["Service with original materials","oils, filters, computer diagnostics","from ₴3,500"],["Computer diagnostics","dealer equipment, report with photos","₴1,200"],["Brake discs and pads","per axle, parts not included","from ₴2,800"],["3D wheel alignment","with track preparation","₴1,600"],["Polishing + ceramic","2 layers, 3 years of protection","from ₴6,900"],["PPF film, front end","bonnet, bumper, lights, mirrors","from ₴38,000"],["Car transfer","within Kyiv, both ways","₴900"]],
+ err:"Please fill in name, phone, car and date.",ok:"Thank you! Your request was created. Open the CRM at the top: it is already in the New column.",
+ d:{phone:"Phone",car:"Car",svc:"Service",when:"Date and time",note:"Comment",status:"Status",master:"Mechanic",price:"Amount, ₴",save:"Save",del:"Delete",tg:"Message in Telegram",hist:"History",created:"Created from website",moved:"Status →",none:"Not assigned",empty:"No requests"},
+ masters:["Not assigned","Oleh (engine)","Andrii (chassis)","Marta (detailing)"]}};
+const COLC=["#e0283a","#e6a13a","#4c8dff","#3ccf8e"];
+let L="uk";try{const s=localStorage.getItem("nocta-lang");if(s==="en"||s==="uk")L=s;}catch(e){}
+const KEY="nocta-crm-v1";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d);};
+function seed(){const now=Date.now();return[
+ {id:"a1",name:"Ігор Ковальчук",phone:"+380 67 000 11 22",car:"Porsche 911 Carrera S",svc:2,date:addDays(1),time:"10:00",note:"Скрип при гальмуванні",status:0,master:0,price:0,log:[[now-36e5,"c"]]},
+ {id:"a2",name:"Олена Мельник",phone:"+380 50 000 33 44",car:"Mercedes-AMG GLE 53",svc:3,date:addDays(2),time:"12:00",note:"Кераміка + хімчистка",status:0,master:0,price:0,log:[[now-72e5,"c"]]},
+ {id:"a3",name:"Дмитро Бондар",phone:"+380 93 000 55 66",car:"BMW M5 Competition",svc:0,date:addDays(0),time:"09:00",note:"",status:1,master:1,price:8400,log:[[now-864e5,"c"],[now-5e6,"s1"]]},
+ {id:"a4",name:"Андрій Шевченко",phone:"+380 66 000 77 88",car:"Audi RS6 Avant",svc:1,date:addDays(-1),time:"14:00",note:"Check engine після мийки",status:2,master:1,price:15600,log:[[now-1728e5,"c"],[now-1.5e8,"s1"],[now-8.64e7,"s2"]]},
+ {id:"a5",name:"Марія Литвин",phone:"+380 97 000 99 00",car:"Range Rover Sport",svc:4,date:addDays(-2),time:"11:00",note:"Плівка на капот",status:2,master:3,price:42000,log:[[now-2.6e8,"c"],[now-2.2e8,"s1"],[now-1.8e8,"s2"]]},
+ {id:"a6",name:"Сергій Ткаченко",phone:"+380 63 000 12 34",car:"Porsche Cayenne Turbo",svc:2,date:addDays(-3),time:"16:00",note:"",status:3,master:2,price:21300,log:[[now-3.4e8,"c"],[now-3e8,"s1"],[now-2.8e8,"s2"],[now-2e8,"s3"]]}];}
+let DB;function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(r))return r;}catch(e){}return seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+DB=load();
+
+const $=s=>document.querySelector(s);
+function i18n(){
+ document.documentElement.lang=L==="uk"?"uk":"en";
+ document.querySelectorAll("[data-uk]").forEach(el=>{el.textContent=el.getAttribute("data-"+L);});
+ document.querySelectorAll("[data-ph-uk]").forEach(el=>{el.placeholder=el.getAttribute("data-ph-"+L);});
+ $("#l-uk").setAttribute("aria-pressed",L==="uk");$("#l-en").setAttribute("aria-pressed",L==="en");
+ const sv=$("#svcSel"),keep=sv.value;sv.innerHTML=T[L].svc.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join("");if(keep)sv.value=keep;
+ $("#ptable").innerHTML=T[L].prices.map(p=>'<div class="prow"><div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div><em>'+esc(p[2])+'</em></div>').join("");
+ renderCRM();
+}
+function setL(l){L=l;try{localStorage.setItem("nocta-lang",l);}catch(e){}i18n();}
+$("#l-uk").onclick=()=>setL("uk");$("#l-en").onclick=()=>setL("en");
+
+const ts=$("#timeSel");for(let h=8;h<22;h++){ts.insertAdjacentHTML("beforeend",'<option>'+pad(h)+':00</option>');}
+const df=$('#bform [name="date"]');df.min=ymd(new Date());df.value=addDays(1);
+$("#bform").addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target,g=n=>f.elements[n].value.trim();
+ const ok=$("#fok"),er=$("#ferr");ok.classList.remove("show");
+ if(!g("name")||!g("phone")||!g("car")||!g("date")){er.textContent=T[L].err;return;}
+ er.textContent="";
+ DB.unshift({id:"r"+Date.now().toString(36),name:g("name"),phone:g("phone"),car:g("car"),svc:+g("service"),date:g("date"),time:g("time"),note:g("note"),status:0,master:0,price:0,log:[[Date.now(),"c"]]});
+ save();renderCRM();ok.textContent=T[L].ok;ok.classList.add("show");f.reset();df.value=addDays(1);
+});
+
+function fmtDate(d){if(!d)return"";const [y,m,dd]=d.split("-");return dd+"."+m;}
+function money(n){return(+n||0).toLocaleString(L==="uk"?"uk-UA":"en-GB")+" ₴";}
+function renderCRM(){
+ $("#newCount").textContent=DB.filter(r=>r.status===0).length;
+ const q=($("#q").value||"").toLowerCase();
+ const list=DB.filter(r=>!q||[r.name,r.car,r.phone].join(" ").toLowerCase().includes(q));
+ const wk=Date.now()-7*864e5;
+ const k=[DB.filter(r=>r.status===0).length,DB.filter(r=>r.status===2).length,DB.filter(r=>r.status===3&&(r.log.slice(-1)[0]||[0])[0]>wk).length,money(DB.filter(r=>r.status===1||r.status===2).reduce((a,r)=>a+(+r.price||0),0))];
+ $("#kpis").innerHTML=T[L].kpi.map((t,i)=>'<div class="kpi"><span>'+esc(t)+'</span><b>'+esc(k[i])+'</b></div>').join("");
+ $("#board").innerHTML=T[L].cols.map((c,ci)=>{const items=list.filter(r=>r.status===ci);
+  return '<section class="col" data-col="'+ci+'" style="--c:'+COLC[ci]+'"><h3><span>'+esc(c)+'</span><i>'+items.length+'</i></h3><div class="cards">'+
+  (items.length?items.map(r=>'<button type="button" class="card" draggable="true" data-id="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><span class="car">'+esc(r.car)+'</span><span class="meta"><span class="tag">'+esc(T[L].svc[r.svc]||"")+'</span><span>'+esc(fmtDate(r.date))+' '+esc(r.time)+'</span></span></button>').join(""):'<div class="empty">'+esc(T[L].d.empty)+'</div>')+'</div></section>';}).join("");
+}
+$("#q").addEventListener("input",renderCRM);
+$("#reset").onclick=()=>{DB=seed();save();renderCRM();};
+
+let dragId=null;
+$("#board").addEventListener("dragstart",e=>{const c=e.target.closest(".card");if(!c)return;dragId=c.dataset.id;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId);}catch(x){}});
+$("#board").addEventListener("dragend",e=>{const c=e.target.closest(".card");if(c)c.classList.remove("dragging");document.querySelectorAll(".col.over").forEach(x=>x.classList.remove("over"));});
+$("#board").addEventListener("dragover",e=>{const col=e.target.closest(".col");if(!col||!dragId)return;e.preventDefault();document.querySelectorAll(".col.over").forEach(x=>x!==col&&x.classList.remove("over"));col.classList.add("over");});
+$("#board").addEventListener("drop",e=>{const col=e.target.closest(".col");if(!col||!dragId)return;e.preventDefault();move(dragId,+col.dataset.col);dragId=null;});
+function move(id,st){const r=DB.find(x=>x.id===id);if(!r||r.status===st)return;r.status=st;r.log.push([Date.now(),"s"+st]);save();renderCRM();}
+$("#board").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openCard(c.dataset.id);});
+
+const dr=$("#drawer");let lastFocus=null;
+function openCard(id){
+ const r=DB.find(x=>x.id===id);if(!r)return;const d=T[L].d;lastFocus=document.activeElement;
+ const tgText=encodeURIComponent((L==="uk"?"Вітаємо! Це NOCTA Auto Atelier щодо вашого запису: ":"Hello! This is NOCTA Auto Atelier about your booking: ")+r.car+", "+fmtDate(r.date)+" "+r.time);
+ $("#dBody").innerHTML='<h2 id="dTitle">'+esc(r.name)+'</h2>'+
+ '<div class="row"><span>'+esc(d.phone)+'</span><b>'+esc(r.phone)+'</b></div>'+
+ '<div class="row"><span>'+esc(d.car)+'</span><b>'+esc(r.car)+'</b></div>'+
+ '<div class="row"><span>'+esc(d.svc)+'</span><b>'+esc(T[L].svc[r.svc]||"")+'</b></div>'+
+ '<div class="row"><span>'+esc(d.when)+'</span><b>'+esc(fmtDate(r.date))+' · '+esc(r.time)+'</b></div>'+
+ (r.note?'<div class="row"><span>'+esc(d.note)+'</span><p>'+esc(r.note)+'</p></div>':'')+
+ '<label class="row"><span>'+esc(d.status)+'</span><select id="dSt">'+T[L].cols.map((c,i)=>'<option value="'+i+'"'+(i===r.status?' selected':'')+'>'+esc(c)+'</option>').join("")+'</select></label>'+
+ '<label class="row"><span>'+esc(d.master)+'</span><select id="dMa">'+T[L].masters.map((m,i)=>'<option value="'+i+'"'+(i===r.master?' selected':'')+'>'+esc(m)+'</option>').join("")+'</select></label>'+
+ '<label class="row"><span>'+esc(d.price)+'</span><input id="dPr" type="number" min="0" step="100" inputmode="numeric" value="'+esc(r.price||"")+'"></label>'+
+ '<div class="acts"><button class="btn" type="button" id="dSave">'+esc(d.save)+'</button><a class="btn line" href="https://t.me/share/url?url=&text='+tgText+'" target="_blank" rel="noopener">'+esc(d.tg)+'</a><button class="btn line" type="button" id="dDel">'+esc(d.del)+'</button></div>'+
+ '<div class="log"><b>'+esc(d.hist)+'</b>'+r.log.slice().reverse().map(l=>'<span>'+esc(new Date(l[0]).toLocaleString(L==="uk"?"uk-UA":"en-GB",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))+' · '+esc(l[1]==="c"?d.created:d.moved+" "+(T[L].cols[+l[1].slice(1)]||""))+'</span>').join("")+'</div>';
+ dr.classList.add("open");dr.setAttribute("aria-hidden","false");$("#dSt").focus();
+ $("#dSave").onclick=()=>{const st=+$("#dSt").value;if(st!==r.status){r.status=st;r.log.push([Date.now(),"s"+st]);}r.master=+$("#dMa").value;r.price=Math.max(0,+$("#dPr").value||0);save();renderCRM();closeD();};
+ $("#dDel").onclick=()=>{DB=DB.filter(x=>x.id!==r.id);save();renderCRM();closeD();};
+}
+function closeD(){dr.classList.remove("open");dr.setAttribute("aria-hidden","true");if(lastFocus&&document.contains(lastFocus))lastFocus.focus();}
+dr.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeD();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dr.classList.contains("open"))closeD();});
+
+function route(){const h=location.hash.replace("#","");const crm=h==="crm";$("#crm").hidden=!crm;$("#site").hidden=crm;
+ document.title=crm?"CRM · NOCTA":"NOCTA Auto Atelier — Київ";
+ if(crm){window.scrollTo(0,0);renderCRM();}else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView();}}
+window.addEventListener("hashchange",route);
+i18n();route();
+}
+</script>
+</body>
+</html>
